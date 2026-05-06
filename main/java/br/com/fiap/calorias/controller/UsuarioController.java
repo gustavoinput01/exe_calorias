@@ -1,10 +1,12 @@
 package br.com.fiap.calorias.controller;
 
 
+import br.com.fiap.calorias.dto.UsuarioExibicaoDTO;
 import br.com.fiap.calorias.model.Usuario;
 import br.com.fiap.calorias.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,14 +27,18 @@ public class UsuarioController {
 
         @GetMapping("/usuarios")
         @ResponseStatus(HttpStatus.OK)
-        public List<Usuario> listar(){
+        public List<UsuarioExibicaoDTO> listar(){
             return usuarioService.listarTodos();
         }
 
         @GetMapping("/usuarios/{id}") //ex>>>> http://localhost:8080/api/usuarios/1 << (numero de usuario por ex)
         @ResponseStatus(HttpStatus.OK)
-        public Usuario buscarPorId(@PathVariable Long id){
-            return usuarioService.buscarPorId(id);
+        public ResponseEntity<UsuarioExibicaoDTO> buscarPorId(@PathVariable Long id){
+            try {
+                return ResponseEntity.ok(usuarioService.buscarPorId(id));
+            } catch (Exception e) {
+                return ResponseEntity.notFound().build();
+            }
         }
 
         @DeleteMapping("/usuarios/{usuarioId}")
