@@ -1,6 +1,7 @@
 package br.com.fiap.calorias.controller;
 
 
+import br.com.fiap.calorias.dto.UsuarioCadastroDTO;
 import br.com.fiap.calorias.dto.UsuarioExibicaoDTO;
 import br.com.fiap.calorias.model.Usuario;
 import br.com.fiap.calorias.service.UsuarioService;
@@ -21,8 +22,8 @@ public class UsuarioController {
 
         @PostMapping("/usuarios")
         @ResponseStatus(HttpStatus.CREATED)
-        public Usuario salvar(@RequestBody Usuario usuario){
-            return usuarioService.salvarUsuario(usuario);
+        public UsuarioExibicaoDTO salvar(@RequestBody UsuarioCadastroDTO usuarioCadastroDTO){
+            return usuarioService.salvarUsuario(usuarioCadastroDTO);
         }
 
         @GetMapping("/usuarios")

@@ -1,8 +1,10 @@
 package br.com.fiap.calorias.service;
 
+import br.com.fiap.calorias.dto.UsuarioCadastroDTO;
 import br.com.fiap.calorias.dto.UsuarioExibicaoDTO;
 import br.com.fiap.calorias.model.Usuario;
 import br.com.fiap.calorias.repository.UsuarioRepository;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +17,14 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    public Usuario salvarUsuario(Usuario usuario) {
+    public UsuarioExibicaoDTO salvarUsuario(UsuarioCadastroDTO usuarioDTO) {
 
-        return usuarioRepository.save(usuario);
+
+        Usuario usuario = new Usuario();
+        BeanUtils.copyProperties(usuarioDTO, usuario);
+        Usuario usuarioSalvo = usuarioRepository.save(usuario);
+
+        return new UsuarioExibicaoDTO(usuarioSalvo);
     }
 
     public UsuarioExibicaoDTO buscarPorId(Long id){
